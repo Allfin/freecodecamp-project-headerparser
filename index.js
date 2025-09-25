@@ -24,6 +24,18 @@ app.get('/api/hello', function (req, res) {
   res.json({ greeting: 'hello API' });
 });
 
+app.get('/api/whoami', (req, res) => {
+  const payload = {
+    ipaddress: (req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(",")[0],
+    language: req.headers['accept-language'],
+    software: req.headers["user-agent"]
+  }
+
+  console.log("header", req.headers)
+
+  res.json(payload)
+})
+
 // listen for requests :)
 var listener = app.listen(process.env.PORT || 3000, function () {
   console.log('Your app is listening on port ' + listener.address().port);
